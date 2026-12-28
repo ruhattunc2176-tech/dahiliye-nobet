@@ -134,14 +134,14 @@ body.genis #yan{display:none}
 <aside id="kenar">
   <div class="logo"><i>✚</i><span>Dahiliye Nöbet</span></div>
   <nav id="sek"><button title="Nöbet listesi" data-s="liste" class="on"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Nöbet listesi</span></button><button title="Kişiler" data-s="kisiler"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Kişiler</span></button><button title="Özel günler" data-s="ozel"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Özel günler</span></button><button title="Saatler" data-s="saat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Saatler</span></button><button title="Hastane formu" data-s="form"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg><span>Hastane formu</span></button><button title="Dosya" data-s="cikti"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>Dosya</span></button></nav>
-  <div class="surum">Son güncelleme<b>28.12.2026 09:24</b><span id="kayit"></span></div>
+  <div class="surum">Son güncelleme<b>28.12.2026 09:36</b><span id="kayit"></span></div>
 </aside>
 <div>
   <div class="ust">
     <h1><small>Nöbet ayı</small><span id="ayBaslik"></span></h1>
     <div class="ay"><button id="ayG" aria-label="Önceki ay">‹</button><button id="ayI" aria-label="Sonraki ay">›</button><b id="ayAd"></b></div>
     <span class="bos"></span>
-    <span class="mobsurum not" style="display:none">Son güncelleme: 28.12.2026 09:24</span>
+    <span class="mobsurum not" style="display:none">Son güncelleme: 28.12.2026 09:36</span>
     
   </div>
   <main>
@@ -467,19 +467,19 @@ async function pdfIndir(){if(!window.jspdf||!window.html2canvas){toast('PDF küt
 function sigForm(){const k=$('.kag');if(!k)return;k.querySelectorAll('.hf').forEach(f=>{f.style.zoom='';const w=k.clientWidth-28,fw=f.offsetWidth;if(fw>w)f.style.zoom=(w/fw).toFixed(3);});}
 function formNobet(R,g,w,AY,yil){const K=g.kisiler,fazla=K.length>50;let out='';
   const bolum=w==='srv'?'BÖLÜM: DAHİLİYE SERVİS':'BÖLÜM: DAHİLİYE YOĞUN BAKIM';
-  const parcalar=[];for(let i=0;i<Math.min(K.length,100);i+=25)parcalar.push(K.slice(i,i+25));
+  const parcalar=[];const sayfaSay=K.length>50?4:2;for(let i=0;i<sayfaSay*25;i+=25){const p=K.slice(i,i+25);while(p.length<25)p.push(null);parcalar.push(p);}
   parcalar.forEach((P,pi)=>{const sayfa=(pi+1)+'/'+(fazla?4:2);
     out+='<div class="hf"><table class="hfb"><tr><td rowspan="2" class="lg"><img src="'+LOGO_URI+'"></td><td colspan="5" class="bas">NÖBET SİSTEMİ</td><td rowspan="2" class="lg"><img src="'+LOGO_URI+'"></td></tr><tr class="dk"><td>Doküman No<br><b>SC.LS.03</b></td><td>İlk Yayın Tarihi<br><b>12.01.2024</b></td><td>Revizyon Tarihi<br><b>28.01.2026</b></td><td>Revizyon No<br><b>2</b></td><td>Sayfa No<br><b>'+sayfa+'</b></td></tr></table>';
     out+='<div class="hfu"><b>'+bolum+'</b><span>AY: <b>'+AY+'</b> &nbsp; YIL: <b>'+yil+'</b></span></div><div class="hfd">'+DIPNOT+'</div>';
     out+='<div class="hfs"><table class="hft"><colgroup><col class="c0">'+P.map(()=>'<col>').join('')+'<col class="cs"><col class="cs"></colgroup>';
-    out+='<tr><th class="ads" rowspan="3">AD SOYAD</th>'+P.map((p,i)=>'<th class="sn">'+(pi*25+i+1)+'</th>').join('')+'<th colspan="2" rowspan="2" class="cks">ÇALIŞAN KİŞİ SAYILARI</th></tr>';
-    out+='<tr>'+P.map(p=>'<th class="ad"><div>'+esc(p)+'</div></th>').join('')+'</tr>';
-    out+='<tr>'+P.map(()=>'<th class="fm">FM</th>').join('')+'<th class="cs">MESAİ</th><th class="cs">NÖBET</th></tr>';
+    out+='<tr><th class="ads" rowspan="3">AD SOYAD</th>'+P.map((p,i)=>'<th class="sn">'+(p?pi*25+i+1:'')+'</th>').join('')+'<th colspan="2" rowspan="2" class="cks">ÇALIŞAN KİŞİ SAYILARI</th></tr>';
+    out+='<tr>'+P.map(p=>'<th class="ad"><div>'+(p?esc(p):'')+'</div></th>').join('')+'</tr>';
+    out+='<tr>'+P.map(p=>p?'<th class="fm">FM</th>':'<th></th>').join('')+'<th class="cs">MESAİ</th><th class="cs">NÖBET</th></tr>';
     R.gunler.forEach((G,i)=>{const hs=G.tur==='HAFTA SONU'||G.tur==='TATİL';const sy=(w==='srv'?R.sayServis:R.sayYbu)[i];
       out+='<tr class="'+(hs?'hsr':'')+'"><td class="tar">'+String(G.d).padStart(2,'0')+' '+AY.charAt(0)+AY.slice(1).toLocaleLowerCase('tr')+' '+yil+' '+G.gunAd.charAt(0)+G.gunAd.slice(1).toLocaleLowerCase('tr')+'</td>';
-      out+=P.map(p=>{const s=R.sonuc[p];const k=s[w][i],o=s[w+'Oto'][i];return '<td class="ed '+(k!==o?'elx':'')+'" data-p="'+esc(p)+'" data-d="'+G.d+'" data-w="'+w+'">'+esc(k)+'</td>';}).join('');
+      out+=P.map(p=>{if(!p)return '<td></td>';const s=R.sonuc[p];const k=s[w][i],o=s[w+'Oto'][i];return '<td class="ed '+(k!==o?'elx':'')+'" data-p="'+esc(p)+'" data-d="'+G.d+'" data-w="'+w+'">'+esc(k)+'</td>';}).join('');
       out+='<td class="cs">'+(sy[0]||'')+'</td><td class="cs">'+(sy[1]||'')+'</td></tr>';});
-    const top=(lbl,f)=>'<tr class="top"><td class="tar">'+lbl+'</td>'+P.map(p=>{const s=R.sonuc[p];const t=w==='srv'?s.servis:s.ybuSaat;return '<td>'+(t?f(t):'')+'</td>';}).join('')+'<td colspan="2"></td></tr>';
+    const top=(lbl,f)=>'<tr class="top"><td class="tar">'+lbl+'</td>'+P.map(p=>{if(!p)return '<td></td>';const s=R.sonuc[p];const t=w==='srv'?s.servis:s.ybuSaat;return '<td>'+(t?f(t):'')+'</td>';}).join('')+'<td colspan="2"></td></tr>';
     out+=top('Toplam Çalışma Saati',t=>t.toplam)+top('Çalışması Gereken Saat',t=>t.gereken)+top('Fazla Mesai',t=>t.fm||'')+top('Gece Çalışması',t=>t.gece||'');
     out+='</table></div><table class="hfl">'+LEJANT.map((r,ri)=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+(ri===0?'<td rowspan="4" class="onay"><b>ONAY</b></td><td rowspan="4" class="onay"><b>BİRİM SORUMLUSU</b></td>':'')+'</tr>').join('')+'</table>';
     out+='<div class="hfa">Dursun Odabaş Tıp Merkezi Kurum içi kullanım içindir, çoğaltılamaz, kurum dışına çıkarılamaz.</div></div>';});

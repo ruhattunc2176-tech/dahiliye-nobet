@@ -95,6 +95,19 @@ tr.sec td{background:var(--ac2)}
 .acil{margin-top:14px}
 .tk{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}.tk .takas{margin:0}
 .ck{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}.ck .uyari{margin:0}
+.lh.ic4,.lr.ic4{grid-template-columns:58px repeat(4,minmax(0,1fr))}
+.brs{margin:0 0 10px;width:max-content}
+.hft td{white-space:nowrap}
+.kodsec{position:fixed;z-index:50;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(11,59,55,.28);padding:14px;width:320px}
+.kodsec.alt{left:0;right:0;bottom:0;width:auto;border-radius:18px 18px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.ks-bas{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:10px}.ks-bas b{font-size:14px}.ks-bas span{font-size:12px;color:var(--mut);flex:1}
+.ks-x{border:0;background:var(--in);border-radius:8px;width:28px;height:28px;cursor:pointer}
+.ks-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ks-g button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 2px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.ks-g button:hover{border-color:var(--ac)}.ks-g button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.ks-t{font-size:11px;font-weight:700;color:var(--mut);margin:10px 0 6px}
+.ks-alt{display:flex;gap:6px;margin-top:10px}.ks-alt input{flex:1}
+.ks-oto{margin-top:10px;width:100%}
 .seg{display:flex;gap:4px;background:var(--in);padding:4px;border-radius:14px;flex-wrap:wrap}
 .seg button{border:0;background:none;font:inherit;font-weight:700;font-size:13px;color:var(--mut);padding:8px 12px;border-radius:10px;cursor:pointer}
 .seg button.on{background:#fff;color:var(--ac-d);box-shadow:0 1px 3px rgba(0,0,0,.08)}
@@ -133,15 +146,15 @@ body.genis #yan{display:none}
 <body>
 <aside id="kenar">
   <div class="logo"><i>✚</i><span>Dahiliye Nöbet</span></div>
-  <nav id="sek"><button title="Nöbet listesi" data-s="liste" class="on"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Nöbet listesi</span></button><button title="Kişiler" data-s="kisiler"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Kişiler</span></button><button title="Özel günler" data-s="ozel"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Özel günler</span></button><button title="Saatler" data-s="saat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Saatler</span></button><button title="Hastane formu" data-s="form"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg><span>Hastane formu</span></button><button title="Dosya" data-s="cikti"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>Dosya</span></button></nav>
-  <div class="surum">Son güncelleme<b>28.12.2026 09:36</b><span id="kayit"></span></div>
+  <nav id="sek"><button title="Nöbet listesi" data-s="liste" class="on"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Nöbet listesi</span></button><button title="İcap" data-s="icap"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>İcap listesi</span></button><button title="Kişiler" data-s="kisiler"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Kişiler</span></button><button title="Özel günler" data-s="ozel"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Özel günler</span></button><button title="Saatler" data-s="saat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Saatler</span></button><button title="Hastane formu" data-s="form"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg><span>Hastane formu</span></button><button title="Dosya" data-s="cikti"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>Dosya</span></button></nav>
+  <div class="surum">Son güncelleme<b>28.12.2026 09:40</b><span id="kayit"></span></div>
 </aside>
 <div>
   <div class="ust">
     <h1><small>Nöbet ayı</small><span id="ayBaslik"></span></h1>
     <div class="ay"><button id="ayG" aria-label="Önceki ay">‹</button><button id="ayI" aria-label="Sonraki ay">›</button><b id="ayAd"></b></div>
     <span class="bos"></span>
-    <span class="mobsurum not" style="display:none">Son güncelleme: 28.12.2026 09:36</span>
+    <span class="mobsurum not" style="display:none">Son güncelleme: 28.12.2026 09:40</span>
     
   </div>
   <main>
@@ -330,7 +343,7 @@ let SEK='liste',SECKISI=null;
 function ciz(){const {yil,ay}=ayParca();const ad=Nobet.AYLAR[ay-1].toLocaleLowerCase('tr');$('#ayAd').textContent=Nobet.AYLAR[ay-1]+' '+yil;$('#ayBaslik').textContent=ad.charAt(0).toLocaleUpperCase('tr')+ad.slice(1)+' '+yil;
   $('#dlKod').innerHTML=Object.keys(Nobet.KOD).concat(Object.keys(Nobet.IZIN)).map(k=>'<option value="'+k+'">').join('');$('#dlK').innerHTML=trSort(D.kisiler).map(k=>'<option value="'+esc(k)+'">').join('');
   document.querySelectorAll('#sek button').forEach(b=>b.classList.toggle('on',b.dataset.s===SEK));
-  ({liste:cizListe,kisiler:cizKisiler,ozel:cizOzel,saat:cizSaat,cikti:cizCikti,form:cizForm})[SEK]();cizYan();}
+  ({liste:cizListe,icap:cizIcap,kisiler:cizKisiler,ozel:cizOzel,saat:cizSaat,cikti:cizCikti,form:cizForm})[SEK]();cizYan();}
 function gunSinif(g){return g.tur==='TATİL'?'tt':g.tur==='ARİFE'?'ar':(g.tur==='HAFTA SONU'?'hs':'');}
 function trTarih(s){const [y,m,d]=s.split('-');return d+'.'+m+'.'+y;}
 
@@ -348,7 +361,7 @@ function cizListe(){const A=aktifAy(),n=nGun(),g=ayGirdisi();const gun=Nobet.hes
     if(!v&&eski&&!(await onay((d+1)+' '+Nobet.AYLAR[ayParca().ay-1]+' '+SUTLAR[j]+': '+eski+' silinsin mi?'))){t.value=eski;return;}
     A.liste[d][j]=v;kaydet();const y=scrollY;ciz();scrollTo(0,y);}));}
 
-function cizYan(){if(SEK==='form'||SEK==='kisiler'||SEK==='ozel'||SEK==='cikti'){$('#yan').style.display='none';return;}$('#yan').style.display='';
+function cizYan(){if(SEK==='form'||SEK==='icap'||SEK==='kisiler'||SEK==='ozel'||SEK==='cikti'){$('#yan').style.display='none';return;}$('#yan').style.display='';
   const den=denetim();const say=t=>den.c.filter(x=>x.tip===t).length;const T=takasOnerileri();
   const tum=[...den.yok.map(x=>({...x,s:'y'})),...den.c.map(x=>({...x,s:x.tip==='GÜN AŞIRI'?'t':'k'}))].sort((a,b)=>(a.s==='t')-(b.s==='t')||a.gun-b.gun);
   let h='<div class="kont"><div class="ozet"><div style="background:var(--redbg)"><b>'+(say('AYNI GÜN')+say('ARDIŞIK'))+'</b>aynı gün / ardışık</div><div style="background:var(--orgbg)"><b>'+say('GÜN AŞIRI')+'</b>gün aşırı</div><div style="background:var(--indbg)"><b>'+den.yok.length+'</b>kişilerde yok</div></div>';
@@ -434,34 +447,88 @@ async function excelIndir(tur,dosyaAdi){const g=ayGirdisi();if(!g.kisiler.length
     await indir(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),dosyaAdi+' '+Nobet.AYLAR[g.ay-1]+' '+g.yil+'.xlsx');}
   catch(e){console.error(e);toast('Hata: '+e.message);}
   b.disabled=false;b.textContent=eskiYazi;}
+
+// ---------- icap ----------
+const BRANSLAR=['ENDOKRİN','HEMATOLOJİ','ONKOLOJİ','ROMATOLOJİ'];
+const BRANS_BOLUM={ENDOKRİN:'ENDOKRİNOLOJİ İCAP',HEMATOLOJİ:'HEMATOLOJİ İCAP',ONKOLOJİ:'ONKOLOJİ İCAP',ROMATOLOJİ:'ROMATOLOJİ İCAP'};
+function icapListe(){const A=aktifAy();if(!A.icap)A.icap=[];while(A.icap.length<31)A.icap.push(['','','','']);return A.icap;}
+function icapHesapla(bi){const g=ayGirdisi();const gun=Nobet.hesapla({...g,kisiler:[]}).gunler;const L=icapListe();const elle=aktifAy().elle||{};
+  const b=BRANSLAR[bi];const K=(D.icapcilar[b]||[]).slice();const Z=gun.reduce((a,x)=>a+x.S,0);const son={};
+  const saat=(k,G)=>!k?0:(Nobet.KOD[k]?Nobet.KOD[k][0]:(k in Nobet.IZIN?Nobet.IZIN[k]/8*G.S:0));
+  for(const p of K){const kod=[],oto=[];gun.forEach((G,i)=>{const o=L[i][bi]===p?'08-08':(G.S===0?'':'08-'+String(8+G.S).padStart(2,'0'));oto.push(o);
+      const key='I|'+b+'|'+p+'|'+G.d;kod.push(key in elle?elle[key]:o);});
+    const toplam=kod.reduce((a,k,i)=>a+saat(k,gun[i]),0);const fm=kod.reduce((a,k,i)=>a+(k==='08-08'?gun[i].AC:0),0);
+    son[p]={kod,oto,toplam,gereken:Z,fm};}
+  return {gun,K,son,Z,b};}
+function cizIcap(){const L=icapListe(),n=nGun(),g=ayGirdisi();const gun=Nobet.hesapla({...g,kisiler:[]}).gunler;
+  let h='<h2>İcap listesi</h2><p class="not">Her güne branşın icapçısını seçin. İcap saatleri ve formlar Hastane formu sekmesinde.</p>';
+  h+=BRANSLAR.map((b,i)=>'<datalist id="dlI'+i+'">'+(D.icapcilar[b]||[]).map(k=>'<option value="'+esc(k)+'">').join('')+'</datalist>').join('');
+  h+='<div class="lh ic4"><div>Tarih</div>'+BRANSLAR.map(b=>'<div>'+b+'</div>').join('')+'</div>';
+  for(let i=0;i<n;i++){const G=gun[i];h+='<div class="lr ic4 '+gunSinif(G)+'"><div class="tr"><b>'+(i+1)+'</b>'+KISA[G.gunAd]+'</div>';
+    for(let j=0;j<4;j++){const v=L[i][j];const yok=v&&!(D.icapcilar[BRANSLAR[j]]||[]).includes(v);
+      h+='<div class="f"><label>'+BRANSLAR[j]+'</label><input list="dlI'+j+'" data-d="'+i+'" data-j="'+j+'" class="'+(yok?'c4':'')+'" value="'+esc(v)+'"></div>';}
+    h+='</div>';}
+  h+='<p class="not">Kesik çizgi: o branşın icapçıları arasında olmayan isim (Kişiler sekmesinden eklenir).</p>';
+  $('#icerik').innerHTML=h;sigdir();
+  $('#icerik').querySelectorAll('.f input').forEach(inp=>inp.addEventListener('change',async e=>{const t=e.target,d=+t.dataset.d,j=+t.dataset.j,v=up(t.value),eski=L[d][j];t.value=v;
+    if(document.querySelector('.modal'))return;
+    if(!v&&eski&&!(await onay((d+1)+' '+Nobet.AYLAR[ayParca().ay-1]+' '+BRANSLAR[j]+' icabı: '+eski+' silinsin mi?'))){t.value=eski;return;}
+    L[d][j]=v;kaydet();const y=scrollY;ciz();scrollTo(0,y);}));}
+
+// ---------- kod seçici (elle düzeltme) ----------
+const SIK_KOD=['08-16','08-08','NE','08-12','0830-16','08-1630','08-20','16-08'];
+const SIK_IZIN=['Yİ','RP','Mİ','İİ','Bİ','Rİ','GRV','YGİ'];
+function kodSec(td,o){document.querySelectorAll('.kodsec').forEach(x=>x.remove());
+  const p=document.createElement('div');p.className='kodsec';
+  const btn=k=>'<button data-k="'+esc(k)+'" class="'+(k===o.mevcut?'on':'')+'">'+(k||'Boş')+'</button>';
+  p.innerHTML='<div class="ks-bas"><b>'+esc(o.baslik)+'</b><span>'+esc(o.alt)+'</span><button class="ks-x" aria-label="Kapat">✕</button></div>'+
+    '<div class="ks-g">'+SIK_KOD.map(btn).join('')+btn('')+'</div><div class="ks-t">İzin</div><div class="ks-g">'+SIK_IZIN.map(btn).join('')+'</div>'+
+    '<div class="ks-alt"><input list="dlKod" placeholder="Başka kod yazın" class="ks-in"><button class="btn kc ks-ok">Yaz</button></div>'+
+    (o.mevcut!==o.oto?'<button class="btn ac ks-oto">Otomatiğe döndür ('+(o.oto||'boş')+')</button>':'<p class="not" style="margin:8px 0 0">Şu an otomatik: '+(o.oto||'boş')+'</p>');
+  document.body.appendChild(p);
+  const r=td.getBoundingClientRect(),W=p.offsetWidth,H=p.offsetHeight;
+  if(innerWidth<700){p.classList.add('alt');}else{let x=r.left+r.width/2-W/2,y=r.bottom+6;x=Math.max(8,Math.min(innerWidth-W-8,x));if(y+H>innerHeight-8)y=r.top-H-6;p.style.left=x+'px';p.style.top=Math.max(8,y)+'px';}
+  const kapat=()=>{p.remove();removeEventListener('keydown',esk);document.removeEventListener('pointerdown',dis,true);};
+  const esk=e=>{if(e.key==='Escape')kapat();};const dis=e=>{if(!p.contains(e.target))kapat();};
+  addEventListener('keydown',esk);setTimeout(()=>document.addEventListener('pointerdown',dis,true),0);
+  const sec=v=>{kapat();o.kaydet(v);};
+  p.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>sec(b.dataset.k));
+  p.querySelector('.ks-x').onclick=kapat;
+  const inp=p.querySelector('.ks-in');const yaz=()=>{let v=up(inp.value);if(!v)return;if(!(v in Nobet.KOD)&&!(v in Nobet.IZIN)&&(v.replace(/I/g,'İ') in Nobet.IZIN))v=v.replace(/I/g,'İ');
+    if(!(v in Nobet.KOD)&&!(v in Nobet.IZIN)){toast('Tanımsız kod: '+v);return;}sec(v);};
+  p.querySelector('.ks-ok').onclick=yaz;inp.onkeydown=e=>{if(e.key==='Enter')yaz();};
+  const ob=p.querySelector('.ks-oto');if(ob)ob.onclick=()=>sec(o.oto);}
+function elleYaz(key,v,oto,eski){const A=aktifAy();if(v===oto)delete A.elle[key];else A.elle[key]=v;kaydet();const y=scrollY;ciz();scrollTo(0,y);if(v!==eski)toast('Değiştirildi, saatler yeniden hesaplandı');}
+
 // ---------- hastane formu (ekranda) ----------
 let FORM='srv';
-const FORMLAR={srv:['Servis nöbet listesi','SERVİS NÖBET LİSTESİ'],ybu:['YBÜ nöbet listesi','YBÜ NÖBET LİSTESİ'],gs:['Servis günlük liste','SERVİS GÜNLÜK LİSTE'],gy:['YBÜ günlük liste','YBÜ GÜNLÜK LİSTE']};
+const FORMLAR={srv:['Servis nöbet listesi','SERVİS NÖBET LİSTESİ'],ybu:['YBÜ nöbet listesi','YBÜ NÖBET LİSTESİ'],gs:['Servis günlük liste','SERVİS GÜNLÜK LİSTE'],gy:['YBÜ günlük liste','YBÜ GÜNLÜK LİSTE'],ic:['İcap formu','İCAP'],il:['İcap listesi','İCAP LİSTESİ']};
+let FBR=0;
 const LOGO_URI='data:image/png;base64,'+LOGO_B64;
 const DIPNOT='* Hem servis hem yoğun bakım nöbeti tutan hekimlerin zorunlu çalışma saati, karışıklık olmaması için her iki birim formunda aynı yazılmıştır. Kişinin iki birimdeki toplam çalışma saati, zorunlu çalışma saati ile iki birimdeki fazla mesai saatlerinin toplamına eşittir.';
 const LEJANT=[['Bİ:BİRİKMİŞ İZİN','Rİ:REFEKAT İZNİ','Üİ:ÜCRETSİZ İZİN','DSİ:DOĞUM SONRASI İZİN','GRV:GÖREVLENDİRME'],['RP:RAPOR','Öİ:ÖLÜM İZNİ','Mİ:MAZERET İZNİ','RT:RESMİ TATİL','YGİ:YARIM GÜN İZİN'],['İİ:İDARİ İZİN','BAİ:BABALIK İZNİ','Sİ:SENDİKA İZNİ','YTŞ:YATIŞLI',''],['Yİ:YILLIK İZİN','ŞUA:ŞUA İZNİ','DÖİ:DOĞUM ÖNCESİ İZİN','Eİ:EVLİLİK İZNİ','']];
 function cizForm(){const g=ayGirdisi();const R=Nobet.hesapla(g);const {yil,ay}=ayParca();const AY=Nobet.AYLAR[ay-1];
   let h='<p class="not">Hatalı bir kod görürseniz hücreye dokunup değiştirin; saatler ve toplamlar hemen yeniden hesaplanır (değişen hücre turuncu olur).</p><div class="sat"><div class="seg">'+Object.keys(FORMLAR).map(k=>'<button data-f="'+k+'" class="'+(k===FORM?'on':'')+'">'+FORMLAR[k][0]+'</button>').join('')+'</div><span style="flex:1"></span><button class="btn" id="xls">PDF indir</button></div><div class="kag">';
-  if(FORM==='srv'||FORM==='ybu')h+=formNobet(R,g,FORM,AY,yil);else h+=formGunluk(R,FORM==='gs'?'srv':'ybu',AY,yil);
+  if(FORM==='ic'||FORM==='il')h=h.replace('<div class="kag">','<div class="seg brs">'+BRANSLAR.map((b,i)=>'<button data-b="'+i+'" class="'+(i===FBR?'on':'')+'">'+b+'</button>').join('')+'</div><div class="kag">');
+  if(FORM==='srv'||FORM==='ybu')h+=formNobet(R,g,FORM,AY,yil);else if(FORM==='ic')h+=formIcap(AY,yil);else if(FORM==='il')h+=formIcapListe(AY,yil);else h+=formGunluk(R,FORM==='gs'?'srv':'ybu',AY,yil);
   h+='</div>';$('#icerik').innerHTML=h;
   $('#icerik').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{FORM=b.dataset.f;ciz();});
+  $('#icerik').querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{FBR=+b.dataset.b;ciz();});
   $('#xls').onclick=()=>pdfIndir();sigForm();
-  $('#icerik').querySelectorAll('td.ed').forEach(td=>td.onclick=()=>{if(td.querySelector('input'))return;const p=td.dataset.p,d=+td.dataset.d,w=td.dataset.w;
-    const A=aktifAy();const eski=td.textContent;td.innerHTML='<input list="dlKod" value="'+esc(eski)+'">';const inp=td.querySelector('input');inp.focus();inp.select();
-    let bitti=false;const kaydetH=()=>{if(bitti)return;bitti=true;let v=up(inp.value);if(v&&!(v in Nobet.KOD)&&!(v in Nobet.IZIN)&&(v.replace(/I/g,'İ') in Nobet.IZIN))v=v.replace(/I/g,'İ');
-      if(v&&!(v in Nobet.KOD)&&!(v in Nobet.IZIN)&&v!=='-'){toast('Tanımsız kod: '+v);ciz();return;}
-      const key=(w==='srv'?'S':'Y')+'|'+p+'|'+d;const oto=Nobet.hesapla(ayGirdisi()).sonuc[p][w+'Oto'][d-1];
-      if(v===oto)delete A.elle[key];else A.elle[key]=v;kaydet();const y=scrollY;ciz();scrollTo(0,y);if(v!==eski)toast('Değiştirildi, saatler yeniden hesaplandı');};
-    inp.onchange=kaydetH;inp.onblur=kaydetH;inp.onkeydown=e=>{if(e.key==='Enter')inp.blur();if(e.key==='Escape'){bitti=true;ciz();}};});}
+  $('#icerik').querySelectorAll('td.ed').forEach(td=>td.onclick=()=>{const p=td.dataset.p,d=+td.dataset.d,w=td.dataset.w;const {ay}=ayParca();const eski=td.textContent;
+    let oto,key,alt;
+    if(w==='ic'){const b=BRANSLAR[FBR];oto=icapHesapla(FBR).son[p].oto[d-1];key='I|'+b+'|'+p+'|'+d;alt=d+' '+Nobet.AYLAR[ay-1]+' · '+b+' icap';}
+    else{oto=Nobet.hesapla(ayGirdisi()).sonuc[p][w+'Oto'][d-1];key=(w==='srv'?'S':'Y')+'|'+p+'|'+d;alt=d+' '+Nobet.AYLAR[ay-1]+' · '+(w==='srv'?'Servis':'Yoğun bakım');}
+    kodSec(td,{baslik:p,alt,mevcut:eski,oto,kaydet:v=>elleYaz(key,v,oto,eski)});});}
 async function pdfIndir(){if(!window.jspdf||!window.html2canvas){toast('PDF kütüphanesi yüklenemedi (internet gerekli)');return;}
   const b=$('#xls');const eskiYazi=b.textContent;b.disabled=true;b.textContent='Hazırlanıyor…';
-  try{const {jsPDF}=window.jspdf;const yatay=FORM==='srv'||FORM==='ybu';const pdf=new jsPDF({orientation:yatay?'l':'p',unit:'mm',format:'a4'});
+  try{const {jsPDF}=window.jspdf;const yatay=FORM==='srv'||FORM==='ybu'||FORM==='ic';const pdf=new jsPDF({orientation:yatay?'l':'p',unit:'mm',format:'a4'});
     const els=[...document.querySelectorAll('.kag .hf')];
     for(let i=0;i<els.length;i++){const el=els[i];const z=el.style.zoom;el.style.zoom='';
       const c=await html2canvas(el,{scale:2,backgroundColor:'#ffffff',logging:false});el.style.zoom=z;
       const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),m=6;const r=Math.min((pw-2*m)/c.width,(ph-2*m)/c.height);
       const w=c.width*r,h=c.height*r;if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',(pw-w)/2,m,w,h);}
-    const {yil,ay}=ayParca();await indir(pdf.output('blob'),FORMLAR[FORM][1]+' '+Nobet.AYLAR[ay-1]+' '+yil+'.pdf');}
+    const {yil,ay}=ayParca();await indir(pdf.output('blob'),(FORM==='ic'||FORM==='il'?BRANSLAR[FBR]+' ':'')+FORMLAR[FORM][1]+' '+Nobet.AYLAR[ay-1]+' '+yil+'.pdf');}
   catch(e){console.error(e);toast('Hata: '+e.message);}
   b.disabled=false;b.textContent=eskiYazi;}
 function sigForm(){const k=$('.kag');if(!k)return;k.querySelectorAll('.hf').forEach(f=>{f.style.zoom='';const w=k.clientWidth-28,fw=f.offsetWidth;if(fw>w)f.style.zoom=(w/fw).toFixed(3);});}
@@ -484,6 +551,29 @@ function formNobet(R,g,w,AY,yil){const K=g.kisiler,fazla=K.length>50;let out='';
     out+='</table></div><table class="hfl">'+LEJANT.map((r,ri)=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+(ri===0?'<td rowspan="4" class="onay"><b>ONAY</b></td><td rowspan="4" class="onay"><b>BİRİM SORUMLUSU</b></td>':'')+'</tr>').join('')+'</table>';
     out+='<div class="hfa">Dursun Odabaş Tıp Merkezi Kurum içi kullanım içindir, çoğaltılamaz, kurum dışına çıkarılamaz.</div></div>';});
   return out;}
+
+function formIcap(AY,yil){const I=icapHesapla(FBR);const P=I.K.slice(0,25);while(P.length<25)P.push(null);
+  let out='<div class="hf"><table class="hfb"><tr><td rowspan="2" class="lg"><img src="'+LOGO_URI+'"></td><td colspan="5" class="bas">NÖBET SİSTEMİ</td><td rowspan="2" class="lg"><img src="'+LOGO_URI+'"></td></tr><tr class="dk"><td>Doküman No<br><b>SC.LS.03</b></td><td>İlk Yayın Tarihi<br><b>12.01.2024</b></td><td>Revizyon Tarihi<br><b>28.01.2026</b></td><td>Revizyon No<br><b>2</b></td><td>Sayfa No<br><b>1/1</b></td></tr></table>';
+  out+='<div class="hfu"><b>BÖLÜM: '+BRANS_BOLUM[I.b]+'</b><span>AY: <b>'+AY+'</b> &nbsp; YIL: <b>'+yil+'</b></span></div>';
+  out+='<div class="hfs"><table class="hft"><colgroup><col class="c0">'+P.map(()=>'<col>').join('')+'</colgroup>';
+  out+='<tr><th class="ads" rowspan="3">AD SOYAD</th>'+P.map((p,i)=>'<th class="sn">'+(p?i+1:'')+'</th>').join('')+'</tr>';
+  out+='<tr>'+P.map(p=>'<th class="ad"><div>'+(p?esc(p):'')+'</div></th>').join('')+'</tr>';
+  out+='<tr>'+P.map(p=>p?'<th class="fm">FM</th>':'<th></th>').join('')+'</tr>';
+  I.gun.forEach((G,i)=>{const hs=G.tur==='HAFTA SONU'||G.tur==='TATİL';
+    out+='<tr class="'+(hs?'hsr':'')+'"><td class="tar">'+String(G.d).padStart(2,'0')+' '+AY.charAt(0)+AY.slice(1).toLocaleLowerCase('tr')+' '+yil+' '+G.gunAd.charAt(0)+G.gunAd.slice(1).toLocaleLowerCase('tr')+'</td>';
+    out+=P.map(p=>{if(!p)return '<td></td>';const s=I.son[p];const k=s.kod[i],o=s.oto[i];return '<td class="ed '+(k!==o?'elx':'')+'" data-p="'+esc(p)+'" data-d="'+G.d+'" data-w="ic">'+esc(k)+'</td>';}).join('')+'</tr>';});
+  const top=(lbl,f)=>'<tr class="top"><td class="tar">'+lbl+'</td>'+P.map(p=>'<td>'+(p?f(I.son[p]):'')+'</td>').join('')+'</tr>';
+  out+=top('Toplam Çalışma Saati',t=>t.toplam)+top('Çalışması Gereken Saat',t=>t.gereken)+top('Fazla Mesai',t=>t.fm||'');
+  out+='</table></div><table class="hfl">'+LEJANT.map((r,ri)=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+(ri===0?'<td rowspan="4" class="onay"><b>ONAY</b></td><td rowspan="4" class="onay"><b>BİRİM SORUMLUSU</b></td>':'')+'</tr>').join('')+'</table>';
+  out+='<div class="hfa">Dursun Odabaş Tıp Merkezi Kurum içi kullanım içindir, çoğaltılamaz, kurum dışına çıkarılamaz.</div></div>';
+  if(!I.K.length)out='<p class="not">Bu branşta icapçı yok. Kişiler sekmesinden ekleyin.</p>';
+  return out;}
+function formIcapListe(AY,yil){const L=icapListe(),g=ayGirdisi();const gun=Nobet.hesapla({...g,kisiler:[]}).gunler;const b=BRANSLAR[FBR];
+  let o='<div class="hf dar"><table class="hfb"><tr><td class="lg"><img src="'+LOGO_URI+'"></td><td class="bas">T.C. VAN YÜZÜNCÜ YIL ÜNİVERSİTESİ DURSUN ODABAŞ TIP MERKEZİ HEKİM AYLIK NÖBET ÇİZELGESİ</td><td class="dk2">DOKÜMAN NO: SÇ.FR.09<br>İLK YAYIN TARİHİ: 02.05.2012<br>REVİZYON NO: 01<br>REVİZYON TARİHİ: 04.07.2023<br>SAYFA NO: 1 / 1</td></tr></table>';
+  o+='<div class="hfu"><b>BÖLÜMÜ : '+BRANS_BOLUM[b]+'</b><span>AİT OLDUĞU AY: <b>'+AY+' '+yil+'</b></span></div>';
+  o+='<table class="hfg"><tr><th>TARİH</th><th>GÜN</th><th>İCAPÇI YAN DAL UZMANI</th></tr>';
+  gun.forEach((G,i)=>{o+='<tr><td>'+trTarih(G.s)+'</td><td>'+G.gunAd+'</td><td>'+esc(L[i][FBR]||'')+'</td></tr>';});
+  o+='</table><div class="imza">PROF.DR.RAMAZAN ESEN<br>İÇ HASTALIKLARI A.D. BAŞKANI</div></div>';return o;}
 function formGunluk(R,w,AY,yil){const ybu=w==='ybu';const sut=ybu?Nobet.YBU_SUT:Nobet.SERVIS_SUT;
   const bas=ybu?['YOĞUN BAKIM 1.NÖBETÇİ','YOĞUN BAKIM 2.NÖBETÇİ']:['SERVİS-1','SERVİS-2','SERVİS-3'];
   let o='<div class="hf dar"><table class="hfb"><tr><td class="lg"><img src="'+LOGO_URI+'"></td><td class="bas">T.C. VAN YÜZÜNCÜ YIL ÜNİVERSİTESİ DURSUN ODABAŞ TIP MERKEZİ HEKİM AYLIK NÖBET ÇİZELGESİ</td><td class="dk2">DOKÜMAN NO: SÇ.FR.09<br>İLK YAYIN TARİHİ: 02.05.2012<br>REVİZYON NO: 01<br>REVİZYON TARİHİ: 04.07.2023<br>SAYFA NO: 1 / 1</td></tr></table>';

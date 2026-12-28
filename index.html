@@ -627,7 +627,7 @@ function formNobet(R,g,w,AY,yil){const K=g.kisiler,fazla=K.length>50;let out='';
   return out;}
 
 function formIcap(AY,yil){const I=icapHesapla(FBR);const P=I.K.slice(0,25);while(P.length<25)P.push(null);
-  let out='<div class="hf"><table class="hfb"><tr><td rowspan="2" class="lg"><img src="'+LOGO_URI+'"></td><td colspan="5" class="bas">NÖBET SİSTEMİ</td><td rowspan="2" class="lg"><img src="'+LOGO_URI+'"></td></tr><tr class="dk"><td>Doküman No<br><b>SC.LS.03</b></td><td>İlk Yayın Tarihi<br><b>12.01.2024</b></td><td>Revizyon Tarihi<br><b>28.01.2026</b></td><td>Revizyon No<br><b>2</b></td><td>Sayfa No<br><b>1/1</b></td></tr></table>';
+  let out='<div class="hf"><table class="hfb"><tr><td rowspan="2" class="lg"><img src="'+LOGO_URI+'"></td><td colspan="5" class="bas">İCAP SİSTEMİ</td><td rowspan="2" class="lg"><img src="'+LOGO_URI+'"></td></tr><tr class="dk"><td>Doküman No<br><b>SC.LS.03</b></td><td>İlk Yayın Tarihi<br><b>12.01.2024</b></td><td>Revizyon Tarihi<br><b>28.01.2026</b></td><td>Revizyon No<br><b>2</b></td><td>Sayfa No<br><b>1/1</b></td></tr></table>';
   out+='<div class="hfu"><b>BÖLÜM: '+BRANS_BOLUM[I.b]+'</b><span>AY: <b>'+AY+'</b> &nbsp; YIL: <b>'+yil+'</b></span></div>';
   out+='<div class="hfs"><table class="hft"><colgroup><col class="c0">'+P.map(()=>'<col>').join('')+'</colgroup>';
   out+='<tr><th class="ads" rowspan="3">AD SOYAD</th>'+P.map((p,i)=>'<th class="sn">'+(p?i+1:'')+'</th>').join('')+'</tr>';

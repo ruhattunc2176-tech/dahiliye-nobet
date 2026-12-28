@@ -176,14 +176,14 @@ body.genis #yan{display:none}
 <aside id="kenar">
   <div class="logo"><i>✚</i><span>Dahiliye Nöbet</span></div>
   <nav id="sek"><button title="Nöbet listesi" data-s="liste" class="on"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Nöbet listesi</span></button><button title="İcap" data-s="icap"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>İcap listesi</span></button><button title="Kişiler" data-s="kisiler"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Kişiler</span></button><button title="Özel günler" data-s="ozel"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Özel günler</span></button><button title="Saatler" data-s="saat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Saatler</span></button><button title="Hastane formu" data-s="form"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg><span>Hastane formu</span></button><button title="Dosya" data-s="cikti"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>Dosya</span></button></nav>
-  <div class="surum">Son güncelleme<b>28.12.2026 10:20</b><span id="kayit"></span></div>
+  <div class="surum">Son güncelleme<b>28.12.2026 10:23</b><span id="kayit"></span></div>
 </aside>
 <div>
   <div class="ust">
     <h1><small>Nöbet ayı</small><span id="ayBaslik"></span></h1>
     <div class="ay"><button id="ayG" aria-label="Önceki ay">‹</button><button id="ayI" aria-label="Sonraki ay">›</button><b id="ayAd"></b></div>
     <span class="bos"></span>
-    <span class="mobsurum not" style="display:none">Son güncelleme: 28.12.2026 10:20</span>
+    <span class="mobsurum not" style="display:none">Son güncelleme: 28.12.2026 10:23</span>
     
   </div>
   <main>
@@ -643,7 +643,7 @@ function formIcap(AY,yil){const I=icapHesapla(FBR);const P=I.K.slice(0,25);while
   if(!I.K.length)out='<p class="not">Bu branşta icapçı yok. Kişiler sekmesinden ekleyin.</p>';
   return out;}
 function formIcapListe(AY,yil){const L=icapListe(),g=ayGirdisi();const gun=Nobet.hesapla({...g,kisiler:[]}).gunler;const b=BRANSLAR[FBR];
-  let o='<div class="hf dar"><table class="hfb"><tr><td class="lg"><img src="'+LOGO_URI+'"></td><td class="bas">T.C. VAN YÜZÜNCÜ YIL ÜNİVERSİTESİ DURSUN ODABAŞ TIP MERKEZİ HEKİM AYLIK NÖBET ÇİZELGESİ</td><td class="dk2">DOKÜMAN NO: SÇ.FR.09<br>İLK YAYIN TARİHİ: 02.05.2012<br>REVİZYON NO: 01<br>REVİZYON TARİHİ: 04.07.2023<br>SAYFA NO: 1 / 1</td></tr></table>';
+  let o='<div class="hf dar"><table class="hfb"><tr><td class="lg"><img src="'+LOGO_URI+'"></td><td class="bas">T.C. VAN YÜZÜNCÜ YIL ÜNİVERSİTESİ DURSUN ODABAŞ TIP MERKEZİ HEKİM AYLIK İCAP ÇİZELGESİ</td><td class="dk2">DOKÜMAN NO: SÇ.FR.09<br>İLK YAYIN TARİHİ: 02.05.2012<br>REVİZYON NO: 01<br>REVİZYON TARİHİ: 04.07.2023<br>SAYFA NO: 1 / 1</td></tr></table>';
   o+='<div class="hfu"><b>BÖLÜMÜ : '+BRANS_BOLUM[b]+'</b><span>AİT OLDUĞU AY: <b>'+AY+' '+yil+'</b></span></div>';
   o+='<table class="hfg"><tr><th>TARİH</th><th>GÜN</th><th>İCAPÇI YAN DAL UZMANI</th></tr>';
   gun.forEach((G,i)=>{o+='<tr><td>'+trTarih(G.s)+'</td><td>'+G.gunAd+'</td><td>'+esc(L[i][FBR]||'')+'</td></tr>';});

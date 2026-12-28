@@ -603,6 +603,12 @@ document.addEventListener('keydown',e=>{if(!ONK||e.target!==ONK._t)return;const 
   else if(e.key==='Enter'){e.preventDefault();oneriSec(e.target,bs[i].textContent);}else if(e.key==='Escape')oneriKapat();},true);
 document.addEventListener('focusout',e=>{if(ONK&&e.target===ONK._t)setTimeout(oneriKapat,150);});
 addEventListener('scroll',()=>oneriKapat(),true);
+
+// isim silinince uyarı hemen gelsin (kutudan çıkmayı beklemeden)
+document.addEventListener('input',async e=>{const t=e.target;if(!t.dataset||!t.dataset.oneri||t.value!==''||document.querySelector('.modal'))return;
+  const d=+t.dataset.d,j=+t.dataset.j;const ic=t.dataset.oneri!=='K';const L=ic?icapListe():aktifAy().liste;const eski=L[d][j];if(!eski)return;
+  const {ay}=ayParca();const ok=await onay((d+1)+' '+Nobet.AYLAR[ay-1]+' '+(ic?BRANSLAR[j]+' icabı':SUTLAR[j])+': '+eski+' silinsin mi?');
+  if(!ok){t.value=eski;t.focus();return;}L[d][j]='';kaydet();t.focus();});
 // yazılan isim tam değilse ve tek bir kişiye uyuyorsa onu yaz
 document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.oneri)return;const q=up(t.value);if(!q)return;const adlar=oneriAdlar(t);
   if(adlar.includes(q))return;const m=oneriBul(q,adlar);if(m.length===1||(m.length&&m[0].startsWith(q)&&!(m[1]||'').startsWith(q)))t.value=m[0];},true);

@@ -107,7 +107,8 @@ tr.sec td{background:var(--ac2)}
 .ks-g button:hover{border-color:var(--ac)}.ks-g button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .ks-t{font-size:11px;font-weight:700;color:var(--mut);margin:10px 0 6px}
 .ks-alt{display:flex;gap:6px;margin-top:10px}.ks-alt input{flex:1}
-.ks-oto{margin-top:10px;width:100%}
+.ks-oto,.ks-ozel{margin-top:10px;width:100%}
+.og{grid-template-columns:repeat(3,1fr);margin-bottom:10px}.modal label.not{display:block;margin:10px 0 4px}
 .oneri{position:fixed;z-index:60;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(11,59,55,.25);padding:4px;display:flex;flex-direction:column;max-width:92vw}
 .oneri button{border:0;background:none;text-align:left;font:inherit;font-weight:600;font-size:13.5px;padding:9px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
 .oneri button.on,.oneri button:hover{background:var(--ac2);color:var(--ac-d)}
@@ -155,14 +156,14 @@ body.genis #yan{display:none}
 <aside id="kenar">
   <div class="logo"><i>✚</i><span>Dahiliye Nöbet</span></div>
   <nav id="sek"><button title="Nöbet listesi" data-s="liste" class="on"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Nöbet listesi</span></button><button title="İcap" data-s="icap"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>İcap listesi</span></button><button title="Kişiler" data-s="kisiler"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Kişiler</span></button><button title="Özel günler" data-s="ozel"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Özel günler</span></button><button title="Saatler" data-s="saat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Saatler</span></button><button title="Hastane formu" data-s="form"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg><span>Hastane formu</span></button><button title="Dosya" data-s="cikti"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>Dosya</span></button></nav>
-  <div class="surum">Son güncelleme<b>28.12.2026 09:54</b><span id="kayit"></span></div>
+  <div class="surum">Son güncelleme<b>28.12.2026 10:01</b><span id="kayit"></span></div>
 </aside>
 <div>
   <div class="ust">
     <h1><small>Nöbet ayı</small><span id="ayBaslik"></span></h1>
     <div class="ay"><button id="ayG" aria-label="Önceki ay">‹</button><button id="ayI" aria-label="Sonraki ay">›</button><b id="ayAd"></b></div>
     <span class="bos"></span>
-    <span class="mobsurum not" style="display:none">Son güncelleme: 28.12.2026 09:54</span>
+    <span class="mobsurum not" style="display:none">Son güncelleme: 28.12.2026 10:01</span>
     
   </div>
   <main>
@@ -494,7 +495,7 @@ function cizIcap(){const L=icapListe(),n=nGun(),g=ayGirdisi();const gun=Nobet.he
     L[d][j]=v;kaydet();const y=scrollY;ciz();scrollTo(0,y);}));}
 
 // ---------- kod seçici (elle düzeltme) ----------
-const SIK_KOD=['08-16','08-08','NE','08-12','0830-16','08-1630','08-20','16-08'];
+const SIK_KOD=['08-16','08-08','NE','08-12'];
 const SIK_IZIN=['Yİ','RP','Mİ','İİ','Bİ','Rİ','GRV','YGİ'];
 function kodSec(td,o){document.querySelectorAll('.kodsec').forEach(x=>x.remove());
   const p=document.createElement('div');p.className='kodsec';
@@ -502,6 +503,7 @@ function kodSec(td,o){document.querySelectorAll('.kodsec').forEach(x=>x.remove()
   p.innerHTML='<div class="ks-bas"><b>'+esc(o.baslik)+'</b><span>'+esc(o.alt)+'</span><button class="ks-x" aria-label="Kapat">✕</button></div>'+
     '<div class="ks-g">'+SIK_KOD.map(btn).join('')+btn('')+'</div><div class="ks-t">İzin</div><div class="ks-g">'+SIK_IZIN.map(btn).join('')+'</div>'+
     '<div class="ks-alt"><input list="dlKod" placeholder="Başka kod yazın" class="ks-in"><button class="btn kc ks-ok">Yaz</button></div>'+
+    (o.gun?'<button class="btn ac ks-ozel">'+(o.ozelVar?'Bu günün özel gün ayarını değiştir':'Bu güne özel gün ekle (tatil, arife…)')+'</button>':'')+
     (o.mevcut!==o.oto?'<button class="btn ac ks-oto">Otomatiğe döndür ('+(o.oto||'boş')+')</button>':'<p class="not" style="margin:8px 0 0">Şu an otomatik: '+(o.oto||'boş')+'</p>');
   document.body.appendChild(p);
   const r=td.getBoundingClientRect(),W=p.offsetWidth,H=p.offsetHeight;
@@ -515,7 +517,20 @@ function kodSec(td,o){document.querySelectorAll('.kodsec').forEach(x=>x.remove()
   const inp=p.querySelector('.ks-in');const yaz=()=>{let v=up(inp.value);if(!v)return;if(!(v in Nobet.KOD)&&!(v in Nobet.IZIN)&&(v.replace(/I/g,'İ') in Nobet.IZIN))v=v.replace(/I/g,'İ');
     if(!(v in Nobet.KOD)&&!(v in Nobet.IZIN)){toast('Tanımsız kod: '+v);return;}sec(v);};
   p.querySelector('.ks-ok').onclick=yaz;inp.onkeydown=e=>{if(e.key==='Enter')yaz();};
-  const ob=p.querySelector('.ks-oto');if(ob)ob.onclick=()=>sec(o.oto);}
+  const ob=p.querySelector('.ks-oto');if(ob)ob.onclick=()=>sec(o.oto);
+  const oz=p.querySelector('.ks-ozel');if(oz)oz.onclick=()=>{kapat();ozelGunPenceresi(o.gun);};}
+function ozelGunPenceresi(t){const var_=D.ozel.find(x=>x.t===t)||{};const d=document.createElement('div');d.className='modal';
+  d.innerHTML='<div class="kutu" style="max-width:380px;width:100%"><h2>Özel gün · '+trTarih(t)+'</h2>'+
+   '<div class="ks-g og">'+['TATİL','ARİFE','DİĞER'].map(x=>'<button data-t="'+x+'" class="'+((var_.tur||'TATİL')===x||(!['TATİL','ARİFE'].includes(var_.tur)&&var_.t&&x==='DİĞER')?'on':'')+'">'+(x==='DİĞER'?'Saat farklı':x.charAt(0)+x.slice(1).toLocaleLowerCase('tr'))+'</button>').join('')+'</div>'+
+   '<label class="not">Açıklama</label><input id="ogA" value="'+esc(var_.aciklama||'')+'" placeholder="Örn. Yılbaşı">'+
+   '<label class="not">O günün zorunlu mesai saati (boş: otomatik)</label><input id="ogM" type="number" step="0.5" value="'+(var_.mesai??'')+'">'+
+   '<div class="sat" style="margin-top:12px"><button class="btn" id="ogK">Kaydet</button>'+(var_.t?'<button class="btn ac" id="ogS">Özel günü kaldır</button>':'')+'<button class="btn ac" id="ogV">Vazgeç</button></div></div>';
+  document.body.appendChild(d);let tur=var_.t?(['TATİL','ARİFE'].includes(var_.tur)?var_.tur:'DİĞER'):'TATİL';
+  d.querySelectorAll('.og button').forEach(b=>b.onclick=()=>{tur=b.dataset.t;d.querySelectorAll('.og button').forEach(x=>x.classList.toggle('on',x===b));});
+  d.querySelector('#ogV').onclick=()=>d.remove();
+  const sil=d.querySelector('#ogS');if(sil)sil.onclick=()=>{D.ozel=D.ozel.filter(x=>x.t!==t);kaydet();d.remove();ciz();toast('Özel gün kaldırıldı, saatler yeniden hesaplandı');};
+  d.querySelector('#ogK').onclick=()=>{const m=d.querySelector('#ogM').value;D.ozel=D.ozel.filter(x=>x.t!==t);
+    D.ozel.push({t,aciklama:d.querySelector('#ogA').value.trim(),tur:tur==='DİĞER'?null:tur,mesai:m===''?null:+m,nfm:null,icap:null});kaydet();d.remove();ciz();toast('Özel gün kaydedildi, saatler yeniden hesaplandı');};}
 function elleYaz(key,v,oto,eski){const A=aktifAy();if(v===oto)delete A.elle[key];else A.elle[key]=v;kaydet();const y=scrollY;ciz();scrollTo(0,y);if(v!==eski)toast('Değiştirildi, saatler yeniden hesaplandı');}
 
 // ---------- hastane formu (ekranda) ----------
@@ -537,7 +552,7 @@ function cizForm(){const g=ayGirdisi();const R=Nobet.hesapla(g);const {yil,ay}=a
     let oto,key,alt;
     if(w==='ic'){const b=BRANSLAR[FBR];oto=icapHesapla(FBR).son[p].oto[d-1];key='I|'+b+'|'+p+'|'+d;alt=d+' '+Nobet.AYLAR[ay-1]+' · '+b+' icap';}
     else{oto=Nobet.hesapla(ayGirdisi()).sonuc[p][w+'Oto'][d-1];key=(w==='srv'?'S':'Y')+'|'+p+'|'+d;alt=d+' '+Nobet.AYLAR[ay-1]+' · '+(w==='srv'?'Servis':'Yoğun bakım');}
-    kodSec(td,{baslik:p,alt,mevcut:eski,oto,kaydet:v=>elleYaz(key,v,oto,eski)});});}
+    const {yil}=ayParca();const gt=Nobet.iso(yil,ay,d);kodSec(td,{baslik:p,alt,mevcut:eski,oto,gun:gt,ozelVar:D.ozel.some(x=>x.t===gt),kaydet:v=>elleYaz(key,v,oto,eski)});});}
 async function pdfIndir(){if(!window.jspdf||!window.html2canvas){toast('PDF kütüphanesi yüklenemedi (internet gerekli)');return;}
   const b=$('#xls');const eskiYazi=b.textContent;b.disabled=true;b.textContent='Hazırlanıyor…';
   try{const {jsPDF}=window.jspdf;const yatay=FORM==='srv'||FORM==='ybu'||FORM==='ic';const pdf=new jsPDF({orientation:yatay?'l':'p',unit:'mm',format:'a4'});
